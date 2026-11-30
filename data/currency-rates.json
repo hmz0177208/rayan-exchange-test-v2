@@ -1,175 +1,377 @@
 {
-  "schemaVersion": 1,
-  "status": "snapshot",
-  "baseCurrency": "IQD",
-  "asOfDate": "2026-11-03",
-  "fetchedAt": null,
-  "officialSource": "Central Bank of Iraq",
-  "officialSourceUrl": "https://cbi.iq/static/uploads/up/file-179377186942051.pdf",
-  "officialLandingUrl": "https://cbi.iq/news/print_news/319",
-  "fallbackSource": "ExchangeRate.dev",
-  "fallbackSourceUrl": "https://exchangerate.dev/",
-  "note": "Official CBI bulletin prices are indicative and do not constitute an obligation on the Central Bank of Iraq.",
-  "rates": {
-    "IQD": {
-      "buy": 1.0,
-      "sell": 1.0,
-      "mid": 1.0,
-      "official": true,
-      "source": "CBI",
-      "name": "Iraqi Dinar"
+    "schemaVersion": 1,
+    "status": "live",
+    "baseCurrency": "IQD",
+    "asOfDate": "2026-11-17",
+    "fetchedAt": "2026-11-18T20:35:05+00:00",
+    "officialSource": "Central Bank of Iraq",
+    "officialSourceUrl": "https:\/\/cbi.iq\/static\/uploads\/up\/file-179499128879903.xlsx",
+    "officialLandingUrl": "https:\/\/cbi.iq\/page\/144",
+    "fallbackSource": "ExchangeRate.dev",
+    "fallbackSourceUrl": "https:\/\/exchangerate.dev\/",
+    "fallbackMeta": {
+        "source": "ExchangeRate.dev",
+        "sourceUrl": "https:\/\/exchangerate.dev\/",
+        "dataUpdatedAt": "2026-11-16T21:00:00Z",
+        "notice": "Indicative rates, not for settlement."
     },
-    "USD": {
-      "buy": 1500.0,
-      "sell": 1520.0,
-      "mid": 1510.0,
-      "official": true,
-      "source": "CBI",
-      "name": "U.S. dollar"
+    "rates": {
+        "USD": {
+            "buy": 1500,
+            "sell": 1520,
+            "mid": 1510,
+            "official": true,
+            "source": "CBI"
+        },
+        "EUR": {
+            "buy": 1648.35,
+            "sell": 1670.328,
+            "mid": 1659.339,
+            "official": true,
+            "source": "CBI"
+        },
+        "GBP": {
+            "buy": 1978.275,
+            "sell": 2004.652,
+            "mid": 1991.4635,
+            "official": true,
+            "source": "CBI"
+        },
+        "CAD": {
+            "buy": 1049.171,
+            "sell": 1063.16,
+            "mid": 1056.1655,
+            "official": true,
+            "source": "CBI"
+        },
+        "CHF": {
+            "buy": 1785.438,
+            "sell": 1809.244,
+            "mid": 1797.341,
+            "official": true,
+            "source": "CBI"
+        },
+        "SEK": {
+            "buy": 148.366,
+            "sell": 150.345,
+            "mid": 149.3555,
+            "official": true,
+            "source": "CBI"
+        },
+        "NOK": {
+            "buy": 155.865,
+            "sell": 157.943,
+            "mid": 156.904,
+            "official": true,
+            "source": "CBI"
+        },
+        "DKK": {
+            "buy": 220.517,
+            "sell": 223.457,
+            "mid": 221.987,
+            "official": true,
+            "source": "CBI"
+        },
+        "JPY": {
+            "buy": 9.428,
+            "sell": 9.554,
+            "mid": 9.491,
+            "official": true,
+            "source": "CBI"
+        },
+        "CNY": {
+            "buy": 225.019,
+            "sell": 228.019,
+            "mid": 226.519,
+            "official": true,
+            "source": "CBI"
+        },
+        "AED": {
+            "buy": 408.441,
+            "sell": 413.887,
+            "mid": 411.164,
+            "official": true,
+            "source": "CBI"
+        },
+        "JOD": {
+            "buy": 2118.644,
+            "sell": 2146.893,
+            "mid": 2132.7685,
+            "official": true,
+            "source": "CBI"
+        },
+        "AUD": {
+            "buy": 1011.3,
+            "sell": 1024.784,
+            "mid": 1018.042,
+            "official": true,
+            "source": "CBI"
+        },
+        "SAR": {
+            "buy": 400,
+            "sell": 405.333,
+            "mid": 402.66650000000004,
+            "official": true,
+            "source": "CBI"
+        },
+        "OMR": {
+            "buy": 3901.17,
+            "sell": 3953.186,
+            "mid": 3927.178,
+            "official": true,
+            "source": "CBI"
+        },
+        "INR": {
+            "buy": 16.031,
+            "sell": 16.244,
+            "mid": 16.1375,
+            "official": true,
+            "source": "CBI"
+        },
+        "TRY": {
+            "buy": 29.757,
+            "sell": 30.153,
+            "mid": 29.955,
+            "official": true,
+            "source": "CBI"
+        },
+        "QAR": {
+            "buy": 412.088,
+            "sell": 417.582,
+            "mid": 414.83500000000004,
+            "official": true,
+            "source": "CBI"
+        },
+        "SDR": {
+            "buy": 2017.485,
+            "sell": 2044.385,
+            "mid": 2030.935,
+            "official": true,
+            "source": "CBI"
+        },
+        "IQD": {
+            "buy": 1,
+            "sell": 1,
+            "mid": 1,
+            "official": true,
+            "source": "CBI"
+        },
+        "KWD": {
+            "buy": null,
+            "sell": null,
+            "mid": 4843.313981460692,
+            "official": false,
+            "source": "ExchangeRate.dev",
+            "dataUpdatedAt": "2026-11-18T20:19:59Z"
+        },
+        "BHD": {
+            "buy": null,
+            "sell": null,
+            "mid": 4015.9574468085107,
+            "official": false,
+            "source": "ExchangeRate.dev",
+            "dataUpdatedAt": "2026-11-18T20:19:59Z"
+        },
+        "EGP": {
+            "buy": null,
+            "sell": null,
+            "mid": 28.091977972912634,
+            "official": false,
+            "source": "ExchangeRate.dev",
+            "dataUpdatedAt": "2026-11-18T20:19:59Z"
+        },
+        "LBP": {
+            "buy": null,
+            "sell": null,
+            "mid": 0.016871508379888267,
+            "official": false,
+            "source": "ExchangeRate.dev",
+            "dataUpdatedAt": "2026-11-18T20:19:59Z"
+        },
+        "PKR": {
+            "buy": null,
+            "sell": null,
+            "mid": 5.460173279141415,
+            "official": false,
+            "source": "ExchangeRate.dev",
+            "dataUpdatedAt": "2026-11-18T20:19:59Z"
+        },
+        "MAD": {
+            "buy": null,
+            "sell": null,
+            "mid": 151.45284400357068,
+            "official": false,
+            "source": "ExchangeRate.dev",
+            "dataUpdatedAt": "2026-11-18T20:19:59Z"
+        },
+        "TND": {
+            "buy": null,
+            "sell": null,
+            "mid": 494.77050512464285,
+            "official": false,
+            "source": "ExchangeRate.dev",
+            "dataUpdatedAt": "2026-11-18T20:19:59Z"
+        },
+        "ZAR": {
+            "buy": null,
+            "sell": null,
+            "mid": 87.32866809322769,
+            "official": false,
+            "source": "ExchangeRate.dev",
+            "dataUpdatedAt": "2026-11-18T20:19:59Z"
+        },
+        "SGD": {
+            "buy": null,
+            "sell": null,
+            "mid": 1170.5607838881224,
+            "official": false,
+            "source": "ExchangeRate.dev",
+            "dataUpdatedAt": "2026-11-18T20:19:59Z"
+        },
+        "MYR": {
+            "buy": null,
+            "sell": null,
+            "mid": 366.93324002050934,
+            "official": false,
+            "source": "ExchangeRate.dev",
+            "dataUpdatedAt": "2026-11-18T20:19:59Z"
+        },
+        "THB": {
+            "buy": null,
+            "sell": null,
+            "mid": 44.43005943623845,
+            "official": false,
+            "source": "ExchangeRate.dev",
+            "dataUpdatedAt": "2026-11-18T20:19:59Z"
+        },
+        "NZD": {
+            "buy": null,
+            "sell": null,
+            "mid": 828.7596048298573,
+            "official": false,
+            "source": "ExchangeRate.dev",
+            "dataUpdatedAt": "2026-11-18T20:19:59Z"
+        },
+        "KRW": {
+            "buy": null,
+            "sell": null,
+            "mid": 1.132341472193893,
+            "official": false,
+            "source": "ExchangeRate.dev",
+            "dataUpdatedAt": "2026-11-18T20:19:59Z"
+        },
+        "IDR": {
+            "buy": null,
+            "sell": null,
+            "mid": 0.08286786472013163,
+            "official": false,
+            "source": "ExchangeRate.dev",
+            "dataUpdatedAt": "2026-11-18T20:19:59Z"
+        },
+        "PLN": {
+            "buy": null,
+            "sell": null,
+            "mid": 375.16646459024867,
+            "official": false,
+            "source": "ExchangeRate.dev",
+            "dataUpdatedAt": "2026-11-18T20:19:59Z"
+        },
+        "CZK": {
+            "buy": null,
+            "sell": null,
+            "mid": 67.86120361506968,
+            "official": false,
+            "source": "ExchangeRate.dev",
+            "dataUpdatedAt": "2026-11-18T20:19:59Z"
+        },
+        "HUF": {
+            "buy": null,
+            "sell": null,
+            "mid": 4.4848110439214475,
+            "official": false,
+            "source": "ExchangeRate.dev",
+            "dataUpdatedAt": "2026-11-18T20:19:59Z"
+        },
+        "UAH": {
+            "buy": null,
+            "sell": null,
+            "mid": 33.45756207374844,
+            "official": false,
+            "source": "ExchangeRate.dev",
+            "dataUpdatedAt": "2026-11-18T20:19:59Z"
+        },
+        "PHP": {
+            "buy": null,
+            "sell": null,
+            "mid": 23.723487824037708,
+            "official": false,
+            "source": "ExchangeRate.dev",
+            "dataUpdatedAt": "2026-11-18T20:19:59Z"
+        },
+        "HKD": {
+            "buy": null,
+            "sell": null,
+            "mid": 192.458924039904,
+            "official": false,
+            "source": "ExchangeRate.dev",
+            "dataUpdatedAt": "2026-11-18T20:19:59Z"
+        },
+        "BRL": {
+            "buy": null,
+            "sell": null,
+            "mid": 257.294556260607,
+            "official": false,
+            "source": "ExchangeRate.dev",
+            "dataUpdatedAt": "2026-11-18T20:19:59Z"
+        },
+        "MXN": {
+            "buy": null,
+            "sell": null,
+            "mid": 80.05768394710891,
+            "official": false,
+            "source": "ExchangeRate.dev",
+            "dataUpdatedAt": "2026-11-18T20:19:59Z"
+        },
+        "ILS": {
+            "buy": null,
+            "sell": null,
+            "mid": 460.61582200096393,
+            "official": false,
+            "source": "ExchangeRate.dev",
+            "dataUpdatedAt": "2026-11-18T20:19:59Z"
+        },
+        "LKR": {
+            "buy": null,
+            "sell": null,
+            "mid": 4.536114682592134,
+            "official": false,
+            "source": "ExchangeRate.dev",
+            "dataUpdatedAt": "2026-11-18T20:19:59Z"
+        },
+        "NPR": {
+            "buy": null,
+            "sell": null,
+            "mid": 10.093920251345299,
+            "official": false,
+            "source": "ExchangeRate.dev",
+            "dataUpdatedAt": "2026-11-18T20:19:59Z"
+        },
+        "AFN": {
+            "buy": null,
+            "sell": null,
+            "mid": 23.42901474010861,
+            "official": false,
+            "source": "ExchangeRate.dev",
+            "dataUpdatedAt": "2026-11-18T20:19:59Z"
+        },
+        "NGN": {
+            "buy": null,
+            "sell": null,
+            "mid": 1.1178974643716453,
+            "official": false,
+            "source": "ExchangeRate.dev",
+            "dataUpdatedAt": "2026-11-18T20:19:59Z"
+        }
     },
-    "EUR": {
-      "buy": 1676.85,
-      "sell": 1699.208,
-      "mid": 1688.029,
-      "official": true,
-      "source": "CBI",
-      "name": "Euro"
-    },
-    "GBP": {
-      "buy": 2011.65,
-      "sell": 2038.472,
-      "mid": 2025.0610000000001,
-      "official": true,
-      "source": "CBI",
-      "name": "Pound Sterling"
-    },
-    "CAD": {
-      "buy": 1070.664,
-      "sell": 1084.939,
-      "mid": 1077.8015,
-      "official": true,
-      "source": "CBI",
-      "name": "Canadian Dollar"
-    },
-    "CHF": {
-      "buy": 1830.541,
-      "sell": 1854.948,
-      "mid": 1842.7445,
-      "official": true,
-      "source": "CBI",
-      "name": "Swiss Franc"
-    },
-    "SEK": {
-      "buy": 153.332,
-      "sell": 155.376,
-      "mid": 154.35399999999998,
-      "official": true,
-      "source": "CBI",
-      "name": "Swedish Krona"
-    },
-    "NOK": {
-      "buy": 161.791,
-      "sell": 163.949,
-      "mid": 162.87,
-      "official": true,
-      "source": "CBI",
-      "name": "Norwegian Krone"
-    },
-    "DKK": {
-      "buy": 224.685,
-      "sell": 227.681,
-      "mid": 226.183,
-      "official": true,
-      "source": "CBI",
-      "name": "Danish Krone"
-    },
-    "JPY": {
-      "buy": 9.454,
-      "sell": 9.58,
-      "mid": 9.517,
-      "official": true,
-      "source": "CBI",
-      "name": "Japanese Yen"
-    },
-    "CNY": {
-      "buy": 224.837,
-      "sell": 227.835,
-      "mid": 226.336,
-      "official": true,
-      "source": "CBI",
-      "name": "Chinese Yuan"
-    },
-    "AED": {
-      "buy": 408.452,
-      "sell": 413.898,
-      "mid": 411.175,
-      "official": true,
-      "source": "CBI",
-      "name": "U.A.E. Dirham"
-    },
-    "JOD": {
-      "buy": 2118.644,
-      "sell": 2146.893,
-      "mid": 2132.7685,
-      "official": true,
-      "source": "CBI",
-      "name": "Jordanian Dinar"
-    },
-    "AUD": {
-      "buy": 1046.4,
-      "sell": 1060.352,
-      "mid": 1053.3760000000002,
-      "official": true,
-      "source": "CBI",
-      "name": "Australian Dollar"
-    },
-    "SAR": {
-      "buy": 400.0,
-      "sell": 405.333,
-      "mid": 402.66650000000004,
-      "official": true,
-      "source": "CBI",
-      "name": "Saudi Riyal"
-    },
-    "OMR": {
-      "buy": 3901.17,
-      "sell": 3953.186,
-      "mid": 3927.178,
-      "official": true,
-      "source": "CBI",
-      "name": "Omani Rial"
-    },
-    "INR": {
-      "buy": 15.813,
-      "sell": 16.024,
-      "mid": 15.918500000000002,
-      "official": true,
-      "source": "CBI",
-      "name": "Indian Rupee"
-    },
-    "TRY": {
-      "buy": 30.021,
-      "sell": 30.421,
-      "mid": 30.221,
-      "official": true,
-      "source": "CBI",
-      "name": "Turkish Lira"
-    },
-    "QAR": {
-      "buy": 412.088,
-      "sell": 417.582,
-      "mid": 414.83500000000004,
-      "official": true,
-      "source": "CBI",
-      "name": "Qatari Riyal"
-    },
-    "SDR": {
-      "buy": 2031.42,
-      "sell": 2058.506,
-      "mid": 2044.963,
-      "official": true,
-      "source": "CBI",
-      "name": "Special Drawing Rights"
-    }
-  }
+    "note": "CBI bulletin rates are indicative and do not constitute an obligation on the Central Bank of Iraq."
 }

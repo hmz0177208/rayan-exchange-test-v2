@@ -2,9 +2,25 @@
   "specVersion": "1.0",
   "host": {
     "displayName": "الريان للصرافة",
-    "identifier": "https://rayyap.com",
-    "documentationUrl": "https://rayyap.com/",
-    "logoUrl": "https://rayyap.com/wp-content/uploads/2024/05/rayyanlogo.webp"
+    "identifier": "https://rayyap.com/",
+    "documentationUrl": "https://rayyap.com/llms.txt",
+    "logoUrl": "https://rayyap.com/assets/media/uploads/2024/05/rayyanlogo.webp"
   },
-  "entries": []
+  "entries": [
+    {
+      "identifier": "urn:air:rayyap.com:server:public-information",
+      "displayName": "Rayyap Public Information MCP",
+      "version": "1.0.0",
+      "mediaType": "application/mcp-server-card+json",
+      "url": "https://rayyap.com/.well-known/mcp/server-card.json",
+      "description": "Read-only public information tools for Rayyap service descriptions, public contact details and website overview.",
+      "tags": [
+        "rayyap",
+        "public-information",
+        "mcp",
+        "financial-services",
+        "contact"
+      ]
+    }
+  ]
 }

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2026-07-28",
+  "serverInfo": {
+    "name": "com.rayyap/public-information",
+    "title": "Rayyap Public Information MCP",
+    "version": "1.0.0"
+  },
+  "description": "Read-only access to public information published on Rayyap: site overview, service descriptions, branches, tracking information and public contact details. It cannot submit reservations, send money transfers, process payments or access user records.",
+  "documentationUrl": "https://rayyap.com/llms.txt",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "/mcp"
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "authentication": {
+    "required": false,
+    "schemes": []
+  },
+  "instructions": "Use only to retrieve public website information. Do not infer that any booking or transfer is accepted. No transactional or user-data tools are exposed.",
+  "tools": "dynamic",
+  "iconUrl": "https://rayyap.com/assets/media/uploads/2024/05/rayyanlogo.webp"
+}

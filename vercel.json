@@ -3,6 +3,9 @@
   "functions": {
     "api/currency-rates.js": {
       "maxDuration": 15
+    },
+    "api/mcp.js": {
+      "maxDuration": 10
     }
   },
   "headers": [
@@ -14,6 +17,68 @@
           "value": "public, s-maxage=900, stale-while-revalidate=1800"
         }
       ]
+    },
+    {
+      "source": "/mcp",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
     }
-  ]
+  ],
+  "rewrites": [
+    {
+      "source": "/mcp",
+      "destination": "/api/mcp"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/licenses.html",
+      "destination": "/licenses/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news.html",
+      "destination": "/news/",
+      "statusCode": 301
+    },
+    {
+      "source": "/reviews.html",
+      "destination": "/reviews/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/traveler-dollar-reservation.html",
+      "destination": "/services/traveler-dollar-reservation/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/licenses.html",
+      "destination": "/en/licenses/",
+      "statusCode": 301
+    },
+    {
+      "source": "/fa/licenses.html",
+      "destination": "/fa/licenses/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ku/licenses.html",
+      "destination": "/ku/licenses/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/western-union/track-transfer.html",
+      "destination": "/westernunion/track-transfer.html",
+      "statusCode": 301
+    }
+  ],
+  "cleanUrls": false
 }

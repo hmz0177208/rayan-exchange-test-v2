@@ -40,9 +40,69 @@
 - [Agentic Resource Discovery manifest](https://rayyap.com/.well-known/ard.json)
 - [AI Catalog compatibility manifest](https://rayyap.com/.well-known/ai-catalog.json)
 
-The ARD and AI Catalog manifests currently contain no external MCP server, A2A agent, or public API entries because none was found in this static-site package. WebMCP annotations on HTML forms describe browser-facing form interactions; they do not create a server API or make the original WordPress submission backend available on static hosting.
+The ARD manifest at `/.well-known/ard.json` and the AI Catalog at `/.well-known/ai-catalog.json` both publish the read-only public-information MCP server card. WebMCP exposes a browser-side, read-only page-context tool in supported Chromium builds. Neither surface accepts bookings, transfers, payments, uploads, or user-submitted form data; the original form backends remain separate.
 
 - [حاسبة تحويل العملات](https://rayyap.com/currency-converter.html): تحويل بين العملات مع أولوية أسعار الشراء والبيع المنشورة من البنك المركزي العراقي، واستخدام أسعار عالمية استرشادية للعملات غير المدرجة.
 - [Currency Converter](https://rayyap.com/en/currency-converter.html): Multi-currency calculator prioritizing the Central Bank of Iraq bulletin.
 - [ژمێریاری دراو](https://rayyap.com/ku/currency-converter.html): گۆڕینی دراو بە پشتبەستن بە بڵاوکراوەی بانکی ناوەندی عێراق.
 - [مبدل ارز](https://rayyap.com/fa/currency-converter.html): تبدیل ارز با اولویت نرخ‌های منتشرشده از بانک مرکزی عراق.
+## دليل المحتوى الجديد
+
+### العربية
+- [دليل المسافرين](https://rayyap.com/travel-guide/): إرشادات حمل النقد واختيار العملة والاستعداد للصرف.
+- [كم دولاراً يمكن حمله أثناء السفر؟](https://rayyap.com/travel-guide/how-much-dollar-can-i-carry/): توجيه عام مع إحالة إلى الجمارك الرسمية لكل بلد.
+- [العملة المناسبة لتركيا](https://rayyap.com/travel-guide/best-currency-for-turkey/): مقارنة استخدام الليرة والدولار واليورو.
+- [الصرف قبل السفر أو بعد الوصول](https://rayyap.com/travel-guide/exchange-before-travel/): نصائح الأسعار والرسوم والأمان.
+- [مركز المساعدة](https://rayyap.com/help-center/): إرشادات مشكلات الحوالات والحجز والاسترداد.
+- [مشكلات Western Union](https://rayyap.com/help-center/western-union-problems/): إرشادات التتبع وحماية MTCN.
+- [مشكلات حجز المسافرين](https://rayyap.com/help-center/reservation-issues/): متابعة الطلب وتصحيح البيانات ورفع الإيصال.
+- [الإلغاء وطلبات الاسترداد](https://rayyap.com/help-center/refund-policy/): طريقة طلب المراجعة دون ضمان استرداد مسبق.
+- [الأخبار والتحديثات](https://rayyap.com/news/): إعلانات الشركة عند اعتمادها مع تواريخ السريان والشروط.
+- [التراخيص والاعتمادات](https://rayyap.com/licenses/): بيانات الإجازة التي قدمتها الشركة.
+- [آراء العملاء](https://rayyap.com/reviews/): لا تعرض شهادات مختلقة؛ تنشر الآراء بعد التحقق والموافقة.
+
+### Other languages
+- [English Traveler Guide](https://rayyap.com/en/travel-guide/)
+- [English Help Center](https://rayyap.com/en/help-center/)
+- [English News](https://rayyap.com/en/news/)
+- [English Licenses](https://rayyap.com/en/licenses/)
+- [English Customer Reviews](https://rayyap.com/en/reviews/)
+- [Kurdish Sorani Traveler Guide](https://rayyap.com/ku/travel-guide/)
+- [Kurdish Sorani Help Center](https://rayyap.com/ku/help-center/)
+- [Kurdish Sorani News](https://rayyap.com/ku/news/)
+- [Kurdish Sorani Licenses](https://rayyap.com/ku/licenses/)
+- [Kurdish Sorani Customer Reviews](https://rayyap.com/ku/reviews/)
+- [Persian Traveler Guide](https://rayyap.com/fa/travel-guide/)
+- [Persian Help Center](https://rayyap.com/fa/help-center/)
+- [Persian News](https://rayyap.com/fa/news/)
+- [Persian Licenses](https://rayyap.com/fa/licenses/)
+- [Persian Customer Reviews](https://rayyap.com/fa/reviews/)
+
+## معلومات التواصل والهوية المنشورة
+
+- الهاتف: +9647839803126
+- البريد الإلكتروني: info@rayyap.com
+- WhatsApp: https://wa.me/9647839803126
+- [صفحة التواصل](https://rayyap.com/contact.html)
+- [من نحن](https://rayyap.com/about-us.html)
+- [التراخيص والاعتمادات](https://rayyap.com/licenses/)
+- [الشكاوى والاعتراضات](https://rayyap.com/complaints.html)
+- [سياسة الخصوصية](https://rayyap.com/privacy-policy.html)
+
+## تمثيلات واكتشاف آلي
+
+- [نسخة Markdown للصفحة الرئيسية](https://rayyap.com/index.md)؛ يفضّل طلبها باستخدام `Accept: text/markdown`.
+- [MCP Server Card](https://rayyap.com/.well-known/mcp/server-card.json)
+- نقطة MCP للقراءة فقط: `https://rayyap.com/mcp`
+- يتاح عبر MCP الاستعلام عن المعلومات العامة والخدمات وبيانات التواصل فقط. لا توجد أدوات لإرسال طلبات الحجز أو التحويل أو تنفيذ المدفوعات.
+- إشارة Content-Signal في `robots.txt` تعلن السماح باستخدام المحتوى للبحث وإدخاله كمرجع مباشر في أنظمة الذكاء الاصطناعي، مع عدم السماح باستخدامه لتدريب النماذج. الإشارة تفضيل إرشادي وليست آلية إنفاذ.
+
+
+## صفحات الخدمات الأساسية
+
+- [حجز الدولار للمسافرين – العربية](https://rayyap.com/services/traveler-dollar-reservation/)
+- [Western Union – العربية](https://rayyap.com/services/western-union.html)
+- [Traveler Dollar Reservation – English](https://rayyap.com/en/services/traveler-dollar-reservation/index.html)
+- [Western Union – English](https://rayyap.com/en/services/western-union.html)
+- [Western Union – Kurdish Sorani](https://rayyap.com/ku/services/western-union.html)
+- [Western Union – Persian](https://rayyap.com/fa/services/western-union.html)

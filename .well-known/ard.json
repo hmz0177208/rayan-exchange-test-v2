@@ -1,3 +1,24 @@
 {
-  "entries": []
+  "entries": [
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "@id": "urn:air:rayyap.com:server:public-information",
+      "identifier": "urn:air:rayyap.com:server:public-information",
+      "displayName": "Rayyap Public Information MCP",
+      "type": "application/mcp-server-card+json",
+      "url": "https://rayyap.com/.well-known/mcp/server-card.json",
+      "version": "1.0.0",
+      "description": "Read-only MCP tools for the public information published on Rayyap: website overview, service descriptions, public branches and contact information. No booking, transfer, payment, document upload or account mutation.",
+      "capabilities": [
+        "get_public_site_overview",
+        "get_service_details",
+        "get_contact_details"
+      ],
+      "representativeQueries": [
+        "What public services and company information does Rayyap publish?",
+        "How can I contact Rayyap and find its public support details?",
+        "Where can I read about traveler dollar reservation and Western Union services on Rayyap?"
+      ]
+    }
+  ]
 }
