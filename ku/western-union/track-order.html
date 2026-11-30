@@ -13,7 +13,7 @@
         body { font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif; background-color: #f8f9fa; margin: 0; padding: 0; }
 
         /* هيدر الشعارات والقائمة */
-        .whb-main-header { background: #fff; border-bottom: 1px solid rgba(129, 129, 129, 0.2); padding: 12px 0; }
+        .ryh-main-header { background: #fff; border-bottom: 1px solid rgba(129, 129, 129, 0.2); padding: 12px 0; }
         .header-container { max-width: 1200px; margin: 0 auto; padding: 0 15px; display: flex; justify-content: space-between; align-items: center; }
         
         .logos-wrapper { display: flex; align-items: center; gap: 15px; }
@@ -206,12 +206,12 @@
 <body class="rtl page-template-default page wrapper-custom">
 <div class="website-wrapper">
 <!-- الهيدر -->
-<header class="whb-header whb-default_header no-print">
-<div class="whb-main-header">
+<header class="ryh-header ryh-default_header no-print">
+<div class="ryh-main-header">
 <div class="header-container">
 <div class="logos-wrapper">
 <div class="site-logo">
-<a class="wd-logo wd-main-logo" href="/ku" rel="home">
+<a class="ry-logo ry-main-logo" href="/ku" rel="home">
 <img alt="سەرافی ڕەیان" src="//assets/media/uploads/2024/05/rayyanlogo.webp" width="800" height="200"  srcset="//assets/media/uploads/2024/05/rayyanlogo-320.webp 320w, //assets/media/uploads/2024/05/rayyanlogo.webp 800w" sizes="(max-width: 767px) 160px, 223px"/>
 </a>
 </div>
@@ -242,7 +242,7 @@
 <strong>پێڕستی سەرەکی</strong>
 <button class="close-drawer" onclick="toggleDrawer()">✕</button>
 </div>
-<ul class="mobile-nav-list">
+<ul class="mobile-nav-list" data-mobile-menu="true">
 <li><a href="/ku" id="mMenuHome">سەرەکی</a></li>
 <li><a href="/ku/traveler-dollar-reservation.html" id="mMenuUSD">داواکاری دۆلار بۆ گەشتیاران</a></li>
 <li><a href="/ku/western-union" id="mMenuWU">ناردنی پارە بە وێسترن یونیۆن</a></li>
@@ -357,8 +357,8 @@
 </footer>
 </div>
 <!-- زر واتساب -->
-<div class="ht-ctc ht-ctc-chat ctc-analytics ctc_wp_desktop style-3" id="ht-ctc-chat" style="position: fixed; bottom: 15px; right: 15px; z-index: 999999; cursor: pointer;">
-<div class="ht_ctc_style ht_ctc_chat_style">
+<div class="rayyan-whatsapp rayyan-whatsapp-chat ctc-analytics ctc_wp_desktop style-3" id="rayyan-whatsapp-chat" style="position: fixed; bottom: 15px; right: 15px; z-index: 999999; cursor: pointer;" data-whatsapp-widget="true" data-phone="9647839803126">
+<div class="rayyan_whatsapp_style rayyan_whatsapp_chat_style">
 <div class="ctc_s_3 ctc_nb" style="display:flex;justify-content:center;align-items:center;flex-direction:row-reverse;" title="واتساپ">
 <svg height="50px" style="pointer-events:none; display:block; height:50px; width:50px;" viewbox="0 0 1219.547 1225.016" width="50px">
 <path d="M1041.858 178.02C927.206 63.289 774.753.07 612.325 0 277.617 0 5.232 272.298 5.098 606.991c-.039 106.986 27.915 211.42 81.048 303.476L0 1225.016l321.898-84.406c88.689 48.368 188.547 73.855 290.166 73.896h.258.003c334.654 0 607.08-272.346 607.222-607.023.056-162.208-63.052-314.724-177.689-429.463zm-429.533 933.963h-.197c-90.578-.048-179.402-24.366-256.878-70.339l-18.438-10.93-191.021 50.083 51-186.176-12.013-19.087c-50.525-80.336-77.198-173.175-77.16-268.504.111-278.186 226.507-504.503 504.898-504.503 134.812.056 261.519 52.604 356.814 147.965 95.289 95.36 147.728 222.128 147.688 356.948-.118 278.195-226.522 504.543-504.693 504.543z" fill="#E0E0E0" style="fill: #E0E0E0;"></path>
@@ -374,7 +374,7 @@
 </div>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    const waBtn = document.getElementById('ht-ctc-chat');
+    const waBtn = document.getElementById('rayyan-whatsapp-chat');
     if (waBtn) {
         waBtn.addEventListener('click', function() {
             const phoneNumber = "9647839803126";

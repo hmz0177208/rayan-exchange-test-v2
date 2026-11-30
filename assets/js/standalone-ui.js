@@ -1,213 +1,231 @@
-/* Rayyan standalone UI: Vanilla JavaScript replacement for required theme/form runtime. */
+/* Rayyan standalone UI runtime — pure browser APIs, no CMS/theme/plugin runtime. */
 (() => {
   'use strict';
 
-  const q = (s, r = document) => r.querySelector(s);
-  const qa = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const one = (selector, root = document) => root.querySelector(selector);
+  const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
-  function setMobileMenu(open) {
-    const trigger = q('.wd-header-mobile-nav');
-    const menu = q('.mobile-nav');
-    const backdrop = q('.wd-close-side');
-    if (trigger) trigger.classList.toggle('wd-opened', open);
-    if (menu) menu.classList.toggle('wd-opened', open);
-    if (backdrop) backdrop.classList.toggle('wd-close-side-opened', open);
-    const link = q('.wd-header-mobile-nav a');
-    if (link) link.setAttribute('aria-expanded', String(open));
-    document.documentElement.classList.toggle('mobile-menu-open', open);
-  }
+  function initMobileMenu() {
+    const trigger = one('[data-menu-trigger]');
+    const menu = one('[data-mobile-menu]');
+    const backdrop = one('[data-menu-backdrop]');
+    if (!trigger || !menu) return;
 
-  function setupMobileMenu() {
-    const nav = q('.mobile-nav');
-    if (!nav) return;
+    const triggerLink = one('a', trigger);
+    const setOpen = (open) => {
+      menu.classList.toggle('ry-opened', open);
+      if (backdrop) backdrop.classList.toggle('ry-close-side-opened', open);
+      trigger.classList.toggle('ry-opened', open);
+      if (triggerLink) triggerLink.setAttribute('aria-expanded', String(open));
+      document.documentElement.classList.toggle('mobile-menu-open', open);
+    };
 
-    // Add accessible submenu openers where the exported markup lacks a theme-generated opener.
-    qa('.menu-item-has-children', nav).forEach((item) => {
-      let opener = q(':scope > .wd-nav-opener', item);
-      if (!opener) {
-        opener = document.createElement('button');
-        opener.type = 'button';
-        opener.className = 'wd-nav-opener';
-        opener.setAttribute('aria-label', 'Open submenu');
-        opener.setAttribute('aria-expanded', 'false');
-        item.appendChild(opener);
-      }
+    all('.menu-item-has-children', menu).forEach((item) => {
+      if (one(':scope > [data-submenu-toggle]', item)) return;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.submenuToggle = 'true';
+      button.className = 'ry-nav-opener';
+      button.setAttribute('aria-label', 'Open submenu');
+      button.setAttribute('aria-expanded', 'false');
+      item.appendChild(button);
     });
 
     document.addEventListener('click', (event) => {
-      const menuToggle = event.target.closest('.wd-header-mobile-nav a');
-      if (menuToggle) {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      if (target.closest('[data-menu-trigger]')) {
         event.preventDefault();
-        setMobileMenu(!nav.classList.contains('wd-opened'));
+        setOpen(!menu.classList.contains('ry-opened'));
         return;
       }
-
-      if (event.target.closest('.wd-close-side, .mobile-nav .close-side-widget')) {
+      if (target.closest('[data-menu-backdrop], .mobile-nav .close-side-widget')) {
         event.preventDefault();
-        setMobileMenu(false);
+        setOpen(false);
         return;
       }
-
-      const opener = event.target.closest('.mobile-nav .menu-item-has-children > .wd-nav-opener');
-      if (opener) {
+      const submenuToggle = target.closest('[data-submenu-toggle]');
+      if (submenuToggle && menu.contains(submenuToggle)) {
         event.preventDefault();
-        const item = opener.parentElement;
-        const expanded = opener.getAttribute('aria-expanded') === 'true';
-        opener.setAttribute('aria-expanded', String(!expanded));
-        item.classList.toggle('opener-page', !expanded);
-        const submenu = q(':scope > ul, :scope > .wd-sub-menu', item);
+        const item = submenuToggle.parentElement;
+        const expanded = submenuToggle.getAttribute('aria-expanded') === 'true';
+        submenuToggle.setAttribute('aria-expanded', String(!expanded));
+        if (item) item.classList.toggle('opener-page', !expanded);
+        const submenu = item && one(':scope > ul, :scope > .ry-sub-menu', item);
         if (submenu) submenu.hidden = expanded;
         return;
       }
-
-      const menuLink = event.target.closest('.mobile-nav a.woodmart-nav-link');
-      if (menuLink && menuLink.getAttribute('href') && menuLink.getAttribute('href') !== '#') {
-        setMobileMenu(false);
+      const link = target.closest('[data-nav-link]');
+      if (link && menu.contains(link) && link.getAttribute('href') && link.getAttribute('href') !== '#') {
+        setOpen(false);
       }
     });
 
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') setMobileMenu(false);
-      const opener = event.target.closest('.mobile-nav .wd-nav-opener');
-      if (opener && (event.key === 'Enter' || event.key === ' ')) {
+      if (event.key === 'Escape') setOpen(false);
+      const target = event.target;
+      if (target instanceof Element && target.matches('[data-submenu-toggle]') && (event.key === 'Enter' || event.key === ' ')) {
         event.preventDefault();
-        opener.click();
+        target.click();
       }
     });
   }
 
-  function setupMultiPageForms() {
-    qa('form[id^="wpforms-form-"]').forEach((form) => {
-      const pages = qa(':scope > .wpforms-page, .wpforms-page', form);
+  function initMultiStepForms() {
+    all('form[data-independent-form]').forEach((form) => {
+      const pages = all('[data-form-page]', form);
       if (pages.length < 2) return;
       form.noValidate = true;
-      let active = Math.max(0, pages.findIndex((p) => p.classList.contains('wpforms-page-active')));
+      let active = pages.findIndex((page) => page.classList.contains('rayyanform-page-active'));
       if (active < 0) active = 0;
+      const indicators = all('.rayyanform-page-indicator-page', form);
+      const submitContainer = one('.rayyanform-submit-container', form);
 
-      const indicators = qa('.wpforms-page-indicator-page', form);
-      const showPage = (index) => {
-        active = Math.max(0, Math.min(pages.length - 1, index));
-        pages.forEach((page, i) => {
-          const visible = i === active;
-          page.hidden = !visible;
-          page.style.display = visible ? '' : 'none';
-          page.classList.toggle('wpforms-page-active', visible);
-        });
-        indicators.forEach((indicator, i) => {
-          indicator.classList.toggle('active', i === active);
-          const number = q('.wpforms-page-indicator-page-number', indicator);
-          if (number) {
-            number.style.backgroundColor = i <= active ? '#0a9775' : '';
-            const triangle = q('.wpforms-page-indicator-page-triangle', number);
-            if (triangle) triangle.style.borderTopColor = i <= active ? '#0a9775' : '';
-          }
-        });
-        const indicator = q('.wpforms-page-indicator', form);
-        if (indicator) indicator.setAttribute('aria-label', `Step ${active + 1} of ${pages.length}`);
-      };
-
-      const visibleRequiredFieldsValid = (page) => {
-        const required = qa('input[required], select[required], textarea[required]', page);
+      const requiredFieldsValid = (page, showMessage = false) => {
+        const required = all('input[required], select[required], textarea[required]', page);
         for (const field of required) {
-          if (field.disabled || field.type === 'hidden') continue;
-          if (field.closest('[hidden]')) continue;
+          if (field.disabled || field.type === 'hidden' || field.closest('[hidden]')) continue;
           const style = window.getComputedStyle(field);
           if (style.display === 'none' || style.visibility === 'hidden') continue;
           if (!field.checkValidity()) {
-            field.reportValidity();
+            if (showMessage) field.reportValidity();
             return false;
           }
         }
         return true;
       };
 
-      // Preserve the page-specific validation handlers, then perform the page transition.
+      const updateControls = () => {
+        const nextButton = one('[data-form-next]', pages[active]);
+        if (nextButton) nextButton.disabled = !requiredFieldsValid(pages[active]);
+        all('[data-form-prev]', form).forEach((button) => {
+          button.disabled = active === 0;
+        });
+        if (submitContainer) submitContainer.style.display = active === pages.length - 1 ? '' : 'none';
+      };
+
+      const showPage = (index) => {
+        active = Math.max(0, Math.min(pages.length - 1, index));
+        pages.forEach((page, i) => {
+          const visible = i === active;
+          page.hidden = !visible;
+          page.style.display = visible ? '' : 'none';
+          page.classList.toggle('rayyanform-page-active', visible);
+        });
+        indicators.forEach((indicator, i) => {
+          indicator.classList.toggle('active', i === active);
+          const number = one('.rayyanform-page-indicator-page-number', indicator);
+          if (number) {
+            number.style.backgroundColor = i <= active ? '#0a9775' : '';
+            const triangle = one('.rayyanform-page-indicator-page-triangle', number);
+            if (triangle) triangle.style.borderTopColor = i <= active ? '#0a9775' : '';
+          }
+        });
+        const indicator = one('.rayyanform-page-indicator', form);
+        if (indicator) indicator.setAttribute('aria-label', `Step ${active + 1} of ${pages.length}`);
+        updateControls();
+      };
+
+      // The exported pages had disabled next-step buttons. This handler replaces that behavior.
+      // This small native validator replaces that behavior without any plugin runtime.
+      form.addEventListener('input', updateControls);
+      form.addEventListener('change', updateControls);
+
       form.addEventListener('click', (event) => {
-        const next = event.target.closest('.wpforms-page-next');
-        const prev = event.target.closest('.wpforms-page-prev');
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const next = target.closest('[data-form-next]');
+        const previous = target.closest('[data-form-prev]');
         if (next) {
           event.preventDefault();
-          const current = pages[active];
-          if (!visibleRequiredFieldsValid(current)) return;
-          const visibleCustomError = qa('[id^="error-"]', current).some((el) => {
-            const st = window.getComputedStyle(el);
-            return st.display !== 'none' && st.visibility !== 'hidden' && el.textContent.trim() !== '';
-          });
-          if (visibleCustomError) return;
-          showPage(active + 1);
-        } else if (prev) {
+          if (requiredFieldsValid(pages[active], true)) showPage(active + 1);
+        } else if (previous) {
           event.preventDefault();
           showPage(active - 1);
         }
       });
 
-      // WPForms previously performed pagination and server submission. Pagination is native now;
-      // the custom page-level scripts still send forms to their configured Google Apps Script.
-      if (form.id === 'wpforms-form-62') {
-        const submitButton = q('[type="submit"]', form);
-        // The original WPForms AJAX handler is intentionally removed. Keep the custom
-        // submit-button handler (which sends to the configured Apps Script), but stop
-        // the browser from navigating to the obsolete WordPress form action.
-        form.addEventListener('submit', (event) => {
-          event.preventDefault();
-          if (event.submitter !== submitButton && submitButton) submitButton.click();
-        });
+      // Validate the required payment method before the Western Union upload handler runs.
+      if (form.dataset.formKind === 'western-union-transfer') {
+        form.addEventListener('click', (event) => {
+          const target = event.target;
+          if (!(target instanceof Element) || !target.closest('button[type="submit"]')) return;
+          const paymentMethod = one('#rayyanform-62-field_13', pages[active]);
+          if (paymentMethod && !paymentMethod.checkValidity()) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            paymentMethod.reportValidity();
+          }
+        }, true);
+        form.addEventListener('submit', (event) => event.preventDefault());
+      }
+
+      if (form.dataset.formKind === 'traveler-dollar-reservation') {
+        // Validate required non-file fields before the locale-specific upload workflow runs.
+        // File requirements keep their localized messages in the form workflow bundle.
+        form.addEventListener('click', (event) => {
+          const target = event.target;
+          if (!(target instanceof Element) || !target.closest('button[type="submit"]')) return;
+          const required = all('input[required]:not([type="file"]), select[required], textarea[required]', pages[active]);
+          for (const field of required) {
+            if (field.disabled || field.type === 'hidden' || field.closest('[hidden]')) continue;
+            if (!field.checkValidity()) {
+              event.preventDefault();
+              event.stopImmediatePropagation();
+              field.reportValidity();
+              break;
+            }
+          }
+        }, true);
       }
 
       showPage(active);
     });
   }
 
-  function setupWhatsAppWidget() {
-    const widget = q('#ht-ctc-chat');
-    const dataNode = q('.ht_ctc_chat_data');
-    if (!widget || !dataNode) return;
-
-    let settings = {};
-    try { settings = JSON.parse(dataNode.getAttribute('data-settings') || '{}'); }
-    catch { return; }
-
-    const phone = String(settings.number || '').replace(/[^0-9]/g, '');
-    if (!phone) return;
-
-    const message = String(settings.pre_filled || '').trim();
-    const target = `https://wa.me/${phone}${message ? `?text=${encodeURIComponent(message)}` : ''}`;
-    widget.style.display = 'block';
-    widget.style.cursor = 'pointer';
-    widget.setAttribute('role', 'link');
-    widget.setAttribute('tabindex', '0');
-    widget.setAttribute('aria-label', 'تواصل معنا عبر WhatsApp');
-    widget.setAttribute('title', 'WhatsApp');
-
-    const openChat = () => window.open(target, '_blank', 'noopener,noreferrer');
-    widget.addEventListener('click', openChat);
-    widget.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        openChat();
-      }
+  function initWhatsAppWidgets() {
+    all('[data-whatsapp-widget]').forEach((widget) => {
+      const phone = String(widget.dataset.phone || '').replace(/[^0-9]/g, '');
+      if (!phone || widget.dataset.whatsappReady === 'true') return;
+      widget.dataset.whatsappReady = 'true';
+      widget.style.display = 'block';
+      widget.style.cursor = 'pointer';
+      widget.setAttribute('role', 'link');
+      widget.setAttribute('tabindex', '0');
+      widget.setAttribute('aria-label', 'Contact us on WhatsApp');
+      widget.setAttribute('title', 'WhatsApp');
+      const message = String(widget.dataset.message || '').trim();
+      const url = `https://wa.me/${phone}${message ? `?text=${encodeURIComponent(message)}` : ''}`;
+      const openChat = () => window.open(url, '_blank', 'noopener,noreferrer');
+      widget.addEventListener('click', openChat);
+      widget.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openChat();
+        }
+      });
     });
   }
 
-  function setupStickyHeader() {
-    const header = q('.whb-header.whb-scroll-stick');
+  function initStickyHeader() {
+    const header = one('[data-sticky-header]');
     if (!header) return;
-    let ticking = false;
+    let scheduled = false;
     const update = () => {
-      header.classList.toggle('whb-sticked', window.scrollY > 80);
-      ticking = false;
+      header.classList.toggle('ryh-sticked', window.scrollY > 80);
+      scheduled = false;
     };
     window.addEventListener('scroll', () => {
-      if (!ticking) {
+      if (!scheduled) {
         window.requestAnimationFrame(update);
-        ticking = true;
+        scheduled = true;
       }
     }, { passive: true });
     update();
   }
 
-  setupMobileMenu();
-  setupMultiPageForms();
-  setupWhatsAppWidget();
-  setupStickyHeader();
+  initMobileMenu();
+  initMultiStepForms();
+  initWhatsAppWidgets();
+  initStickyHeader();
 })();
