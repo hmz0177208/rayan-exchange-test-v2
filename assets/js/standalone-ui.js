@@ -7,16 +7,29 @@
 
   function initMobileMenu() {
     const trigger = one('[data-menu-trigger]');
-    const menu = one('[data-mobile-menu]');
+    // The trigger element also carries data-mobile-menu for legacy markup.
+    // Select the actual off-canvas panel, never the trigger itself.
+    const menu = one('.mobile-nav[data-mobile-menu]') || one('[data-mobile-menu]:not([data-menu-trigger])');
     const backdrop = one('[data-menu-backdrop]');
     if (!trigger || !menu) return;
 
     const triggerLink = one('a', trigger);
+    if (!menu.id) menu.id = 'rayyan-mobile-menu';
+    trigger.setAttribute('aria-controls', menu.id);
+    trigger.setAttribute('aria-expanded', 'false');
+    if (triggerLink) {
+      triggerLink.setAttribute('aria-controls', menu.id);
+      triggerLink.setAttribute('aria-expanded', 'false');
+    }
+    menu.setAttribute('aria-hidden', 'true');
+
     const setOpen = (open) => {
       menu.classList.toggle('ry-opened', open);
       if (backdrop) backdrop.classList.toggle('ry-close-side-opened', open);
       trigger.classList.toggle('ry-opened', open);
+      trigger.setAttribute('aria-expanded', String(open));
       if (triggerLink) triggerLink.setAttribute('aria-expanded', String(open));
+      menu.setAttribute('aria-hidden', String(!open));
       document.documentElement.classList.toggle('mobile-menu-open', open);
     };
 
